@@ -13,7 +13,6 @@
   const page = $("#page");
   const topbar = $("#topbar");
   const cover = $("#cover");
-  const menu = $("#menu");
   const lightbox = $("#lightbox");
   const toastEl = $("#toast");
 
@@ -317,8 +316,10 @@
     if (list && Array.isArray(C.events)) {
       list.innerHTML = C.events
         .map((ev, i) => {
-          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`;
-          const isAkad = i === 0 || /akad|pemberkatan/i.test(ev.name);
+          const mapUrl =
+            ev.mapUrl ||
+            `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`;
+          const isAkad = /akad|pemberkatan/i.test(ev.name);
           const badgeIcon = isAkad ? "#i-heart" : "#i-calendar";
           return `
             <li class="events__card reveal" data-delay="${i + 1}">
@@ -360,10 +361,12 @@
       const query = encodeURIComponent(C.map.query);
       const mapEmbed = $("#mapEmbed");
       if (mapEmbed)
-        mapEmbed.src = `https://maps.google.com/maps?q=${query}&z=15&output=embed`;
+        mapEmbed.src = `https://maps.google.com/maps?q=${query}&z=17&output=embed`;
       const mapLink = $("#mapLink");
       if (mapLink)
-        mapLink.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+        mapLink.href =
+          C.map.url ||
+          `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
   }
 
@@ -772,6 +775,14 @@
               <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
               Salin Alamat
             </button>
+            ${
+              C.giftAddress.mapUrl
+                ? `<a class="btn btn--ghost btn--sm" href="${C.giftAddress.mapUrl}" target="_blank" rel="noopener">
+                     <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+                     Lihat di Google Maps
+                   </a>`
+                : ""
+            }
           </div>
         </div>`;
     }
@@ -852,7 +863,7 @@
      ===================================================== */
   function addToCalendar() {
     const start = new Date(C.wedding.dateISO);
-    const end = new Date(start.getTime() + 6 * 3600000);
+    const end = new Date(start.getTime() + 4 * 3600000);
     const fmt = (d) =>
       d
         .toISOString()
@@ -869,7 +880,7 @@
     const calTitle = C.wedding.calendarTitle || `Pernikahan ${coupleName}`;
     const calDesc =
       C.wedding.calendarDescription ||
-      `Akad nikah dan resepsi pernikahan ${coupleName}.`;
+      `Resepsi pernikahan ${coupleName}.`;
     const description =
       `${calDesc} ${location} ${C.couple.hashtag || ""}`.trim();
     const ics = [
@@ -1295,65 +1306,6 @@
   }
 
   /* =====================================================
-     Menu
-     ===================================================== */
-  let menuTrigger = null;
-
-  function openMenu() {
-    menuTrigger = document.activeElement;
-    menu.hidden = false;
-    lockScroll();
-    if (page) page.inert = true;
-    requestAnimationFrame(() => {
-      menu.classList.add("is-open");
-      $("#menuOpen")?.setAttribute("aria-expanded", "true");
-      $(".menu__nav a")?.focus();
-    });
-  }
-
-  function closeMenu({ restoreFocus = true } = {}) {
-    if (menu.hidden) return;
-    menu.classList.remove("is-open");
-    if (page) page.inert = false;
-    unlockScroll();
-    $("#menuOpen")?.setAttribute("aria-expanded", "false");
-    setTimeout(
-      () => {
-        menu.hidden = true;
-        if (restoreFocus && menuTrigger) menuTrigger.focus();
-      },
-      reduceMotion ? 0 : 480,
-    );
-  }
-
-  function initMenu() {
-    $("#menuOpen")?.addEventListener("click", openMenu);
-    $("#menuClose")?.addEventListener("click", () => closeMenu());
-    $("#menuShare")?.addEventListener("click", shareInvitation);
-
-    $$(".menu__nav a").forEach((link) => {
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        const target = document.querySelector(link.getAttribute("href"));
-        closeMenu({ restoreFocus: false });
-        if (target) {
-          setTimeout(() => {
-            target.scrollIntoView({
-              behavior: reduceMotion ? "auto" : "smooth",
-            });
-          }, 30);
-        }
-      });
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (menu.hidden) return;
-      if (event.key === "Escape") closeMenu();
-      trapFocus(menu, event);
-    });
-  }
-
-  /* =====================================================
      Musik (menggunakan file mp3)
      ===================================================== */
   const Music = (() => {
@@ -1558,24 +1510,22 @@
     renderContent();
     initRsvp();
     initLightbox();
-    initMenu();
     initMusic();
     initTopbar();
     initAnchors();
 
-    // Hanya segel lilin (Wax Seal) yang dapat membuka undangan
-    const openTrigger = $("#openInvite");
-    if (openTrigger) {
-      openTrigger.addEventListener("click", (e) => {
+    // Segel lilin (Wax Seal) maupun tombol Buka Undangan dapat membuka undangan
+    $$("#openInvite, [data-open-invite]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
         e.stopPropagation();
         openInvitation();
       });
-    }
+    });
 
-    // Kunci scroll / swipe di halaman awal (cover) agar tidak bisa discroll
+    // Kunci scroll / swipe di halaman awal (cover) kecuali jika viewport sangat pendek dan konten meluap
     if (cover) {
       const preventCoverScroll = (e) => {
-        if (!cover.classList.contains("is-open")) {
+        if (!cover.classList.contains("is-open") && cover.scrollHeight <= cover.clientHeight + 2) {
           e.preventDefault();
         }
       };

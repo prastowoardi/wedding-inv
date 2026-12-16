@@ -24,12 +24,12 @@ window.WEDDING = {
   },
 
   wedding: {
-    dateISO: '2026-12-12T08:00:00+07:00',
-    dateLabel: 'Sabtu, 12 Desember 2026',
-    dateShort: '12 · 12 · 2026',
+    dateISO: '2027-05-01T11:00:00+07:00',
+    dateLabel: 'Sabtu, 1 Mei 2027',
+    dateShort: '01 · 05 · 2027',
     city: 'Yogyakarta',
     calendarTitle: 'Pernikahan Arinta & Fajar',
-    calendarDescription: 'Akad nikah dan resepsi pernikahan Arinta & Fajar.',
+    calendarDescription: 'Resepsi pernikahan Arinta & Fajar.',
   },
 
   /* Teks sambutan. Boleh memakai tag <em> untuk aksen miring. */
@@ -44,26 +44,20 @@ window.WEDDING = {
 
   events: [
     {
-      name: 'Akad Nikah',
-      date: 'Sabtu, 12 Desember 2026',
-      time: '08.00 - 10.00 WIB',
-      venue: 'Masjid Gedhe Kauman Yogyakarta',
-      address: 'Jl. Kauman No. 3, Ngupasan, Gondomanan, Kota Yogyakarta',
-      mapQuery: 'Masjid Gedhe Kauman Yogyakarta',
-    },
-    {
       name: 'Resepsi',
-      date: 'Sabtu, 12 Desember 2026',
+      date: 'Sabtu, 1 Mei 2027',
       time: '11.00 - 15.00 WIB',
-      venue: 'Gedung Agung Yogyakarta',
-      address: 'Jl. Ahmad Yani No. 2, Ngupasan, Gondomanan, Kota Yogyakarta',
-      mapQuery: 'Gedung Agung Yogyakarta',
+      venue: 'Kalurahan Pandowoharjo',
+      address: 'Jl. Kleben - Jl. Pandowoharjo, Pandowoharjo, Kec. Sleman, Kabupaten Sleman, DIY 55512',
+      mapQuery: 'Kalurahan Pandowoharjo, Sleman',
+      mapUrl: 'https://maps.app.goo.gl/4sHNWpN8W5p76ctk7',
     },
   ],
 
   /* Peta yang ditampilkan di bagian acara. */
   map: {
-    query: 'Gedung Agung Yogyakarta',
+    query: 'Kalurahan Pandowoharjo, Sleman',
+    url: 'https://maps.app.goo.gl/4sHNWpN8W5p76ctk7',
   },
 
   story: [
@@ -83,7 +77,7 @@ window.WEDDING = {
       text: 'Di depan keluarga kecil kami, sebuah pertanyaan sederhana diucapkan. Jawabannya juga sederhana, tetapi mengubah banyak hal.',
     },
     {
-      date: '2026',
+      date: '2027',
       title: 'Menikah',
       text: 'Dan di hari ini, kami memilih untuk saling menjaga, bukan hanya sampai acara selesai, tetapi untuk seluruh perjalanan setelahnya.',
     },
@@ -124,7 +118,8 @@ window.WEDDING = {
   ],
   giftAddress: {
     recipient: 'Arinta & Fajar',
-    address: 'Jl. Malioboro No. 123, Gondomanan, Kota Yogyakarta, DIY 55122',
+    address: 'Serrata Kost, Jl. Pandowoharjo, Kleben Moncosan, Mancasan, Pandowoharjo, Kec. Sleman, Kabupaten Sleman, DIY 55512',
+    mapUrl: 'https://maps.app.goo.gl/jXW3ygeT3ogbV8MR8',
   },
 
   contact: {
@@ -134,7 +129,7 @@ window.WEDDING = {
 
   share: {
     title: 'Arinta & Fajar — The Wedding',
-    text: 'Kami menantikan kehadiran dan doa Anda di hari bahagia kami. Sabtu, 12 Desember 2026, Yogyakarta.',
+    text: 'Kami menantikan kehadiran dan doa Anda di hari bahagia kami. Sabtu, 1 Mei 2027, Yogyakarta.',
   },
 
   music: {
