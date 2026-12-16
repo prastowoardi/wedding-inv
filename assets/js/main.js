@@ -235,6 +235,19 @@
         "content",
         `${C.wedding.dateLabel} · ${C.wedding.city}. Sebuah undangan, sepotong kebahagiaan.`,
       );
+    const ogi = document.querySelector('meta[property="og:image"]');
+    if (ogi && C.media?.hero) ogi.setAttribute("content", C.media.hero);
+
+    // Media bindings
+    if (C.media?.hero) {
+      $$('[data-media="hero"]').forEach((el) => el.setAttribute("src", C.media.hero));
+    }
+    if (C.media?.couple) {
+      $$('[data-media="couple"]').forEach((el) => el.setAttribute("src", C.media.couple));
+    }
+    if (C.media?.closing) {
+      $$('[data-media="closing"]').forEach((el) => el.setAttribute("src", C.media.closing));
+    }
 
     $("#cover")?.setAttribute(
       "aria-label",
@@ -263,8 +276,17 @@
     $$(".cover__hashtag, .menu__hashtag").forEach(
       (el) => (el.textContent = hashtag),
     );
+    const coverTag = C.sections?.coverTag;
+    if (coverTag) {
+      $$(
+        ".envelope__crest-overline, .envelope__mobile-overline, .envelope__photo-badge",
+      ).forEach((el) => (el.textContent = coverTag));
+    }
     const cap = $(".cover__photo-caption");
-    if (cap) cap.textContent = `${C.wedding.city}, Indonesia`;
+    if (cap) {
+      const country = C.wedding.country || "Indonesia";
+      cap.textContent = `${C.wedding.city}, ${country}`;
+    }
 
     // Opening
     const salamEl = $("#openingSalam") || $(".opening__salam");
@@ -294,6 +316,12 @@
     initCountdown();
 
     // Closing
+    const closingKicker = $(".closing__kicker");
+    if (closingKicker && C.sections?.closingKicker)
+      closingKicker.textContent = C.sections.closingKicker;
+    const closingTitle = $(".closing__title");
+    if (closingTitle && C.opening?.closingTitle)
+      closingTitle.innerHTML = C.opening.closingTitle;
     const closingNames = $("#closingNames") || $(".closing__names");
     if (closingNames) closingNames.textContent = coupleName;
     const closingDate = $("#closingDate") || $(".closing__date");
@@ -305,6 +333,10 @@
         "Wassalamu'alaikum Warahmatullahi Wabarakatuh";
 
     // Footer
+    const footerCreditText = $("#footerCreditText");
+    if (footerCreditText && C.sections?.footerCredit) {
+      footerCreditText.textContent = C.sections.footerCredit;
+    }
     const footerBrand = $("#footerBrandText") || $(".footer__brand p");
     if (footerBrand) {
       footerBrand.innerHTML = `The Wedding of ${coupleName}<br /><span>${C.wedding.dateLabel}</span>`;
@@ -319,6 +351,7 @@
           const mapUrl =
             ev.mapUrl ||
             `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}`;
+          const evDate = ev.date || C.wedding.dateLabel;
           const isAkad = /akad|pemberkatan/i.test(ev.name);
           const badgeIcon = isAkad ? "#i-heart" : "#i-calendar";
           return `
@@ -338,7 +371,7 @@
               <div class="events__chips">
                 <div class="events__chip">
                   <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
-                  <span>${ev.date}</span>
+                  <span>${evDate}</span>
                 </div>
                 <div class="events__chip">
                   <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
@@ -357,15 +390,18 @@
         .join("");
     }
 
-    if (C.map?.query) {
-      const query = encodeURIComponent(C.map.query);
+    const mapQuery = C.map?.query || C.events?.[0]?.mapQuery;
+    const mapDirectUrl = C.map?.url || C.events?.[0]?.mapUrl;
+    const mapZoom = Number(C.map?.zoom) || 17;
+    if (mapQuery) {
+      const query = encodeURIComponent(mapQuery);
       const mapEmbed = $("#mapEmbed");
       if (mapEmbed)
-        mapEmbed.src = `https://maps.google.com/maps?q=${query}&z=17&output=embed`;
+        mapEmbed.src = `https://maps.google.com/maps?q=${query}&z=${mapZoom}&output=embed`;
       const mapLink = $("#mapLink");
       if (mapLink)
         mapLink.href =
-          C.map.url ||
+          mapDirectUrl ||
           `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
   }
@@ -720,9 +756,14 @@
             .trim();
           const isDark = i % 2 === 0;
           const themeClass = isDark ? "gift-card--dark" : "gift-card--gold";
+          const holder =
+            gift.holder ||
+            (gift.holderKey && C.couple?.[gift.holderKey]?.fullName) ||
+            (gift.holderKey && C.couple?.[gift.holderKey]?.name) ||
+            "";
           return `
               <article class="gift-card ${themeClass} reveal" data-delay="${i + 1}">
-                <div class="gift-card__bg-watermark" aria-hidden="true">${initials}</div>
+                <div class="gift-card__bg-watermark" aria-hidden="true">${initials.text}</div>
                 <div class="gift-card__header">
                   <div class="gift-card__chip-wrap">
                     <svg class="icon gift-card__chip" aria-hidden="true"><use href="#i-chip"></use></svg>
@@ -742,7 +783,7 @@
                 <div class="gift-card__footer">
                   <div class="gift-card__holder-wrap">
                     <span class="gift-card__holder-label">Atas Nama</span>
-                    <p class="gift-card__holder">${gift.holder}</p>
+                    <p class="gift-card__holder">${holder}</p>
                   </div>
                   <button class="gift-card__copy-btn btn btn--sm" type="button" data-copy="${gift.number}" data-copy-label="Nomor rekening ${gift.bank}">
                     <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
@@ -863,7 +904,8 @@
      ===================================================== */
   function addToCalendar() {
     const start = new Date(C.wedding.dateISO);
-    const end = new Date(start.getTime() + 4 * 3600000);
+    const durationHours = Number(C.wedding?.durationHours) || 4;
+    const end = new Date(start.getTime() + durationHours * 3600000);
     const fmt = (d) =>
       d
         .toISOString()
@@ -1315,7 +1357,7 @@
 
     function createAudio() {
       if (audio) return audio;
-      audio = new Audio("assets/music/wedding.mp3");
+      audio = new Audio(C.music?.src || "assets/music/wedding.mp3");
       audio.loop = true;
       audio.preload = "auto";
       audio.volume =

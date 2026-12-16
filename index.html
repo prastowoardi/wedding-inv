@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/images/hero.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261216d" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261216e" />
   <script src="assets/js/theme-preload.js"></script>
 </head>
 <body class="is-locked">
@@ -53,7 +53,7 @@
   <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Undangan pernikahan">
     <!-- Atmospheric Romantic Backdrop -->
     <div class="cover__backdrop" aria-hidden="true">
-      <img class="cover__bg-img" src="assets/images/hero.jpg" alt="" fetchpriority="high" />
+      <img class="cover__bg-img" data-media="hero" src="assets/images/hero.jpg" alt="" fetchpriority="high" />
       <div class="cover__backdrop-scrim"></div>
       <div class="cover__backdrop-vignette"></div>
 
@@ -73,7 +73,7 @@
       <!-- Desktop Editorial Arch Portrait Showcase -->
       <aside class="cover__showcase" aria-hidden="true">
         <figure class="cover__arch">
-          <img src="assets/images/hero.jpg" alt="Foto prewedding pengantin" fetchpriority="high" />
+          <img data-media="hero" src="assets/images/hero.jpg" alt="Foto prewedding pengantin" fetchpriority="high" />
           <div class="cover__arch-scrim"></div>
           <figcaption class="cover__arch-meta">
             <span class="cover__photo-caption">Yogyakarta, Indonesia</span>
@@ -93,7 +93,7 @@
 
         <!-- Mobile Hero Photo Header with Graceful Ivory Arch Curve -->
         <div class="envelope__photo" aria-hidden="true">
-          <img src="assets/images/hero.jpg" alt="" fetchpriority="high" />
+          <img data-media="hero" src="assets/images/hero.jpg" alt="" fetchpriority="high" />
           <div class="envelope__photo-scrim"></div>
           <span class="envelope__photo-badge">The Wedding Of</span>
           <svg class="envelope__photo-curve" viewBox="0 0 400 44" preserveAspectRatio="none">
@@ -243,7 +243,7 @@
 
           <div class="couple__grid">
             <figure class="couple__photo reveal">
-              <img src="assets/images/couple-embrace.jpg" alt="Pasangan pengantin berpelukan di bawah cahaya senja" loading="lazy" />
+              <img data-media="couple" src="assets/images/couple-embrace.jpg" alt="Pasangan pengantin berpelukan di bawah cahaya senja" loading="lazy" />
               <figcaption id="coupleCaption">Prewedding</figcaption>
             </figure>
 
@@ -437,7 +437,7 @@
       <!-- CLOSING -->
       <section class="closing" id="closing">
         <div class="closing__media" aria-hidden="true">
-          <img src="assets/images/couple-soft.jpg" alt="" loading="lazy" />
+          <img data-media="closing" src="assets/images/couple-soft.jpg" alt="" loading="lazy" />
         </div>
         <div class="closing__content">
           <div class="ornament ornament--light" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -451,7 +451,7 @@
 
       <footer class="footer">
         <div class="container footer__inner">
-          <p class="footer__credit">Dibuat dengan <svg class="icon icon--heart" aria-hidden="true"><use href="#i-heart"/></svg> untuk hari yang istimewa.</p>
+          <p class="footer__credit">Dibuat dengan <svg class="icon icon--heart" aria-hidden="true"><use href="#i-heart"/></svg> <span id="footerCreditText">untuk hari yang istimewa.</span></p>
         </div>
       </footer>
     </main>
@@ -484,7 +484,7 @@
     </style>
   </noscript>
 
-  <script src="assets/js/config.js?v=20261216d"></script>
-  <script src="assets/js/main.js?v=20261216d"></script>
+  <script src="assets/js/config.js?v=20261216e"></script>
+  <script src="assets/js/main.js?v=20261216e"></script>
 </body>
 </html>

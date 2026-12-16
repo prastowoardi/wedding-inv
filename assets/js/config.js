@@ -1,6 +1,8 @@
 /* =========================================================
-   KONFIGURASI UNDANGAN
-   Ubah semua data di file ini. Tidak perlu menyentuh HTML.
+   KONFIGURASI UNDANGAN (SINGLE SOURCE OF TRUTH)
+   Ubah semua data inti di file ini. Data turunan seperti
+   hashtag, kalender, penerima hadiah, share, peta, dan
+   template WhatsApp di tamu.html otomatis mengikuti.
    ========================================================= */
 window.WEDDING = {
   couple: {
@@ -20,6 +22,7 @@ window.WEDDING = {
       instagram: 'https://instagram.com/Fajarprakoso',
       instagramLabel: '@Fajarprakoso',
     },
+    /* Opsional: kosongkan untuk dibuat otomatis (#Nama1Nama2Forever) */
     hashtag: '#ArintaFajarForever',
   },
 
@@ -28,24 +31,36 @@ window.WEDDING = {
     dateLabel: 'Sabtu, 1 Mei 2027',
     dateShort: '01 · 05 · 2027',
     city: 'Yogyakarta',
-    calendarTitle: 'Pernikahan Arinta & Fajar',
-    calendarDescription: 'Resepsi pernikahan Arinta & Fajar.',
+    country: 'Indonesia',
+    durationHours: 4,
+    /* Opsional: kosongkan untuk dibuat otomatis dari nama mempelai */
+    calendarTitle: '',
+    calendarDescription: '',
   },
 
-  /* Teks sambutan. Boleh memakai tag <em> untuk aksen miring. */
+  /* Foto utama undangan (cover, mempelai, penutup) */
+  media: {
+    hero: 'assets/images/hero.jpg',
+    couple: 'assets/images/couple-embrace.jpg',
+    closing: 'assets/images/couple-soft.jpg',
+  },
+
+  /* Teks sambutan & penutup. Boleh memakai tag <em> atau <br />. */
   opening: {
     salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
     verse:
       'Dan di antara tanda-tanda kekuasaan-Nya, Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, agar kamu merasa <em>tenteram</em> dan Dia menjadikan di antara kamu rasa kasih dan sayang.',
     verseSource: 'QS. Ar-Rum: 21',
     text: 'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.',
+    closingTitle:
+      'Merupakan suatu kehormatan<br />dan kebahagiaan bagi kami<br />apabila Anda berkenan hadir.',
     closingSalam: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
   },
 
   events: [
     {
       name: 'Resepsi',
-      date: 'Sabtu, 1 Mei 2027',
+      /* Opsional: kosongkan `date` untuk mengikuti `wedding.dateLabel` */
       time: '11.00 - 15.00 WIB',
       venue: 'Kalurahan Pandowoharjo',
       address: 'Jl. Kleben - Jl. Pandowoharjo, Pandowoharjo, Kec. Sleman, Kabupaten Sleman, DIY 55512',
@@ -54,10 +69,10 @@ window.WEDDING = {
     },
   ],
 
-  /* Peta yang ditampilkan di bagian acara. */
+  /* Peta yang ditampilkan di bagian acara.
+     `query` dan `url` otomatis mengikuti `events[0]` bila dikosongkan. */
   map: {
-    query: 'Kalurahan Pandowoharjo, Sleman',
-    url: 'https://maps.app.goo.gl/4sHNWpN8W5p76ctk7',
+    zoom: 17,
   },
 
   story: [
@@ -97,9 +112,7 @@ window.WEDDING = {
     /* Kosongkan untuk mode demo (localStorage).
        Isi dengan endpoint POST, misalnya Formspree / Google Apps Script. */
     endpoint: 'https://script.google.com/macros/s/AKfycbzvYZOw9WimjnXhnV25mtNZMl22J7rkMCE3AxJTbtxemc3okAaKidaCM2o5n7kZn7VfaQ/exec',
-    seedWishes: [
-      
-    ],
+    seedWishes: [],
   },
 
   gifts: [
@@ -107,17 +120,17 @@ window.WEDDING = {
       bank: 'BCA',
       label: 'Transfer bank',
       number: '1234567890',
-      holder: 'Prasiddha Dyah Arinta Fitriani',
+      holderKey: 'bride', /* otomatis ambil couple.bride.fullName, atau isi `holder` manual */
     },
     {
       bank: 'Mandiri',
       label: 'Transfer bank',
       number: '0987654321',
-      holder: 'Fajar Nuryanto',
+      holderKey: 'groom', /* otomatis ambil couple.groom.fullName, atau isi `holder` manual */
     },
   ],
   giftAddress: {
-    recipient: 'Arinta & Fajar',
+    /* Opsional: kosongkan `recipient` untuk mengikuti nama pasangan */
     address: 'Serrata Kost, Jl. Pandowoharjo, Kleben Moncosan, Mancasan, Pandowoharjo, Kec. Sleman, Kabupaten Sleman, DIY 55512',
     mapUrl: 'https://maps.app.goo.gl/jXW3ygeT3ogbV8MR8',
   },
@@ -127,13 +140,22 @@ window.WEDDING = {
     whatsappLabel: '+62 812 3456 7890',
   },
 
+  /* Opsional: kosongkan untuk dibuat otomatis dari `couple` dan `wedding` */
   share: {
-    title: 'Arinta & Fajar — The Wedding',
-    text: 'Kami menantikan kehadiran dan doa Anda di hari bahagia kami. Sabtu, 1 Mei 2027, Yogyakarta.',
+    title: '',
+    text: '',
   },
 
   music: {
     enabled: true,
+    src: 'assets/music/wedding.mp3',
     volume: 0.35,
+  },
+
+  /* Teks section opsional (biarkan atau ubah seperlunya) */
+  sections: {
+    coverTag: 'The Wedding Of',
+    closingKicker: 'Terima kasih',
+    footerCredit: 'untuk hari yang istimewa.',
   },
 };

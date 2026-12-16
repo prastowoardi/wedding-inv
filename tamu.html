@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Link Undangan &amp; WhatsApp Tamu — Arinta &amp; Fajar</title>
+  <title>Generator Link Undangan &amp; WhatsApp Tamu</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
@@ -844,15 +844,18 @@ Dimas Prasetyo, 082199887766, Teman"></textarea>
 
   <!-- SheetJS Library for Excel (.xlsx/.xls/.csv) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="assets/js/config.js"></script>
+  <script src="assets/js/config.js?v=20261216e"></script>
   <script>
     (function () {
       const C = window.WEDDING || {};
-      const bride = C.couple?.bride?.name || "Arinta";
-      const groom = C.couple?.groom?.name || "Fajar";
+      const bride = C.couple?.bride?.name || "Mempelai Wanita";
+      const groom = C.couple?.groom?.name || "Mempelai Pria";
       const coupleNames = `${bride} & ${groom}`;
-      const weddingDate = C.wedding?.dateLabel || "Sabtu, 1 Mei 2027";
-      const weddingCity = C.wedding?.city || "Yogyakarta";
+      const weddingDate = C.wedding?.dateLabel || "";
+      const weddingCity = C.wedding?.city || "";
+      const salamPembuka = C.opening?.salam || "Assalamu'alaikum Warahmatullahi Wabarakatuh";
+      const salamPenutup = C.opening?.closingSalam || "Wassalamu'alaikum Warahmatullahi Wabarakatuh";
+      document.title = `Generator Link Undangan & WhatsApp Tamu — ${coupleNames}`;
 
       const STORAGE_KEY = "wedding_guest_list_v1";
 
@@ -928,7 +931,7 @@ Dimas Prasetyo, 082199887766, Teman"></textarea>
         }
 
         // Default: Formal
-        return `Kepada Yth.\nBapak/Ibu/Saudara/i: *${guestName}*\n\nAssalamu'alaikum Warahmatullahi Wabarakatuh\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Anda untuk hadir dan memberikan doa restu pada hari pernikahan kami:\n\n*${coupleNames}*\n${weddingDate}\n\nDetail acara dan undangan digital dapat diakses melalui tautan berikut:\n${url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.\n\nTerima kasih,\nWassalamu'alaikum Warahmatullahi Wabarakatuh\n\nSalam hangat,\n*${coupleNames}*`;
+        return `Kepada Yth.\nBapak/Ibu/Saudara/i: *${guestName}*\n\n${salamPembuka}\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Anda untuk hadir dan memberikan doa restu pada hari pernikahan kami:\n\n*${coupleNames}*\n${weddingDate}\n\nDetail acara dan undangan digital dapat diakses melalui tautan berikut:\n${url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.\n\nTerima kasih,\n${salamPenutup}\n\nSalam hangat,\n*${coupleNames}*`;
       }
 
       function updatePreview() {
@@ -1057,9 +1060,9 @@ Dimas Prasetyo, 082199887766, Teman"></textarea>
           ["Nama Tamu", "No WhatsApp", "Kategori", "Catatan"],
           ["Bpk. Ahmad Dahlan & Keluarga", "081234567890", "Keluarga", "Keluarga Besar Ayah"],
           ["dr. Rian Prakoso, Sp.A", "081298765432", "Rekan Kerja", "Dokter RS"],
-          ["Kak Dinda & Partner", "081311223344", "Teman", "Sahabat Kuliah Arinta"],
-          ["Ibu Hj. Siti Aminah", "085712345678", "Keluarga", "Tante dari Fajar"],
-          ["Dimas Prasetyo", "082199887766", "Teman", "Teman SMA Fajar"],
+          ["Kak Dinda & Partner", "081311223344", "Teman", `Sahabat Kuliah ${bride}`],
+          ["Ibu Hj. Siti Aminah", "085712345678", "Keluarga", `Tante dari ${groom}`],
+          ["Dimas Prasetyo", "082199887766", "Teman", `Teman SMA ${groom}`],
           ["Bpk. Hendra Gunawan", "081288990011", "VIP", "Kolega Kantor"],
           ["Nadia Safira", "085677889900", "Teman", "Bridesmaid"],
           ["Bpk. & Ibu Joko Widodo", "081122334455", "VIP", "Tetangga"]
