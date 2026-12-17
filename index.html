@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/images/hero.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261216h" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217a" />
   <script src="assets/js/theme-preload.js"></script>
 </head>
 <body class="is-locked">
@@ -53,18 +53,9 @@
   <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Undangan pernikahan">
     <!-- Atmospheric Romantic Backdrop -->
     <div class="cover__backdrop" aria-hidden="true">
-      <img class="cover__bg-img" data-media="hero" src="assets/images/hero.jpg" alt="" fetchpriority="high" />
+      <img class="cover__bg-img" data-media="hero" src="assets/images/hero.jpg" alt="" width="2000" height="1333" fetchpriority="high" />
       <div class="cover__backdrop-scrim"></div>
       <div class="cover__backdrop-vignette"></div>
-
-      <!-- Subtle Golden Sparks / Petals -->
-      <div class="cover__sparks">
-        <span class="cover__spark s--1"></span>
-        <span class="cover__spark s--2"></span>
-        <span class="cover__spark s--3"></span>
-        <span class="cover__spark s--4"></span>
-        <span class="cover__spark s--5"></span>
-      </div>
     </div>
 
     <!-- Responsive Editorial Stage (Showcase on Desktop + Luxury Envelope) -->
@@ -73,7 +64,7 @@
       <!-- Desktop Editorial Arch Portrait Showcase -->
       <aside class="cover__showcase" aria-hidden="true">
         <figure class="cover__arch">
-          <img data-media="hero" src="assets/images/hero.jpg" alt="Foto prewedding pengantin" fetchpriority="high" />
+          <img data-media="hero" src="assets/images/hero.jpg" alt="Foto prewedding pengantin" width="2000" height="1333" fetchpriority="high" />
           <div class="cover__arch-scrim"></div>
           <figcaption class="cover__arch-meta">
             <span class="cover__photo-caption">Yogyakarta, Indonesia</span>
@@ -91,20 +82,9 @@
         <!-- Inner Gilded Invitation Card -->
         <div class="envelope__inner-card" aria-hidden="true"></div>
 
-        <!-- Mobile Hero Photo Header with Graceful Ivory Arch Curve -->
-        <div class="envelope__photo" aria-hidden="true">
-          <img data-media="hero" src="assets/images/hero.jpg" alt="" fetchpriority="high" />
-          <div class="envelope__photo-scrim"></div>
-          <span class="envelope__photo-badge">The Wedding Of</span>
-          <svg class="envelope__photo-curve" viewBox="0 0 400 44" preserveAspectRatio="none">
-            <path d="M0,44 L0,26 Q200,-14 400,26 L400,44 Z" fill="#fffdfa"/>
-            <path d="M0,26 Q200,-14 400,26" fill="none" stroke="rgba(217, 154, 106, 0.55)" stroke-width="1.5"/>
-          </svg>
-        </div>
-
         <!-- Desktop Curved Euro-V Flap -->
         <div class="envelope__flap" aria-hidden="true">
-          <svg class="envelope__flap-svg" viewBox="0 0 420 170" preserveAspectRatio="none">
+          <svg class="envelope__flap-svg" viewBox="0 0 420 185" preserveAspectRatio="none">
             <defs>
               <linearGradient id="envelopeFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#fffdfa"/>
@@ -118,7 +98,7 @@
             <path d="M 0,0 L 0,20 Q 210,276 420,20 L 420,0 Z"
                   fill="url(#envelopeFlapGrad)" filter="url(#flapShadow)"/>
             <path d="M 10,20 Q 210,266 410,20"
-                  fill="none" stroke="rgba(217, 154, 106, 0.5)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  fill="none" stroke="rgba(148, 82, 38, 0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
           </svg>
         </div>
 
@@ -143,14 +123,12 @@
                 <span class="seal__mono"></span>
                 <span class="seal__hint">BUKA</span>
               </span>
-              <span class="seal__pulse" aria-hidden="true"></span>
             </button>
           </div>
 
           <!-- Couple Title & Date -->
           <div class="envelope__header">
-            <p class="overline envelope__mobile-overline">The Wedding Of</p>
-            <h1 class="cover__names"></h1>
+            <p class="cover__names"></p>
             <p class="cover__date"></p>
           </div>
 
@@ -180,21 +158,7 @@
   </div>
 
   <!-- ================= PAGE ================= -->
-  <div id="page">
-    <!-- =========================================================
-         POINT 5: AMBIENT FLOATING PETALS
-         (Jika tidak cocok, blok ini dapat dihapus atau dinonaktifkan dengan mudah)
-         ========================================================= -->
-    <div class="ambient-petals" id="ambientPetals" aria-hidden="true">
-      <span class="petal petal--1"></span>
-      <span class="petal petal--2"></span>
-      <span class="petal petal--3"></span>
-      <span class="petal petal--4"></span>
-      <span class="petal petal--5"></span>
-      <span class="petal petal--6"></span>
-      <span class="petal petal--7"></span>
-      <span class="petal petal--8"></span>
-    </div>
+  <div id="page" inert>
 
     <header class="topbar" id="topbar">
       <div class="topbar__inner">
@@ -225,6 +189,7 @@
       <section class="section section--opening" id="opening">
         <div class="container container--narrow opening">
           <p class="opening__salam reveal" id="openingSalam"></p>
+          <h1 class="opening__title reveal" id="openingTitle"></h1>
           <p class="opening__verse reveal" data-delay="1" id="verseText"></p>
           <p class="opening__source reveal" data-delay="2" id="verseSource"></p>
           <div class="ornament reveal" data-delay="3" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -243,7 +208,7 @@
 
           <div class="couple__grid">
             <figure class="couple__photo reveal">
-              <img data-media="couple" src="assets/images/couple-embrace.jpg" alt="Pasangan pengantin berpelukan di bawah cahaya senja" loading="lazy" />
+              <img data-media="couple" src="assets/images/couple-embrace.jpg" alt="Pasangan pengantin berpelukan di bawah cahaya senja" width="1400" height="935" loading="lazy" />
               <figcaption id="coupleCaption">Prewedding</figcaption>
             </figure>
 
@@ -296,15 +261,20 @@
             <iframe
               id="mapEmbed"
               title="Peta lokasi acara pernikahan"
+              width="600"
+              height="400"
               src="about:blank"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen></iframe>
-            <a class="events__map-link" id="mapLink" href="#" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-              Buka di Google Maps
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-            </a>
+            <div class="events__map-bar">
+              <span class="events__map-caption" id="mapVenueLabel">Lokasi acara pernikahan</span>
+              <a class="events__map-link" id="mapLink" href="#" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                Buka di Google Maps
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -337,9 +307,13 @@
               <button class="gallery-nav gallery-nav--prev" id="galleryPrev" type="button" aria-label="Foto sebelumnya">
                 <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
               </button>
-              <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Pilih foto galeri"></div>
+              <div class="gallery-dots" id="galleryDots" aria-label="Pilih foto galeri"></div>
               <button class="gallery-nav gallery-nav--next" id="galleryNext" type="button" aria-label="Foto berikutnya">
                 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </button>
+              <button class="gallery-auto" id="galleryAutoToggle" type="button" aria-pressed="false" aria-label="Jeda putar otomatis galeri">
+                <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+                <span>Jeda</span>
               </button>
             </div>
           </div>
@@ -408,10 +382,11 @@
               <div class="wishes__head">
                 <div class="wishes__title-wrap">
                   <h3>Ucapan terbaru</h3>
-                  <span class="live-badge" title="Pembaruan otomatis realtime"><span class="live-dot"></span>Realtime</span>
+                  <span class="live-badge" id="wishesSyncBadge"><span class="live-dot" aria-hidden="true"></span>Terkini</span>
                 </div>
                 <span id="wishesCount">0 ucapan</span>
               </div>
+              <div class="wishes__status" id="wishesStatus" role="status" aria-live="polite" hidden></div>
               <ul class="wishes__list" id="wishesList"></ul>
               <p class="wishes__empty" id="wishesEmpty" hidden>Belum ada ucapan. Jadilah yang pertama menuliskan doa.</p>
             </div>
@@ -436,7 +411,7 @@
       <!-- CLOSING -->
       <section class="closing" id="closing">
         <div class="closing__media" aria-hidden="true">
-          <img data-media="closing" src="assets/images/couple-soft.jpg" alt="" loading="lazy" />
+          <img data-media="closing" src="assets/images/couple-soft.jpg" alt="" width="1400" height="2100" loading="lazy" />
         </div>
         <div class="closing__content">
           <div class="ornament ornament--light" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -486,13 +461,13 @@
 
   <noscript>
     <style>
+      .cover { display: none; }
       .reveal { opacity: 1; transform: none; }
-      .cover__panel { background: #f7f3ee; }
       body.is-locked { overflow: auto; height: auto; }
     </style>
   </noscript>
 
-  <script src="assets/js/config.js?v=20261216h"></script>
-  <script src="assets/js/main.js?v=20261216h"></script>
+  <script src="assets/js/config.js?v=20261217a"></script>
+  <script src="assets/js/main.js?v=20261217a"></script>
 </body>
 </html>

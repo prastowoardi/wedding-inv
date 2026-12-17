@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="64" y2="64">
-      <stop stop-color="#b9caa6"/>
-      <stop offset="1" stop-color="#46614a"/>
+      <stop stop-color="#f4d3b0"/>
+      <stop offset="1" stop-color="#d99a6a"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0f1813"/>
-  <circle cx="32" cy="32" r="18" stroke="url(#g)" stroke-width="1.2" fill="none"/>
-  <text x="32" y="36" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" fill="#f4f2ea">A&amp;F</text>
+  <rect width="64" height="64" rx="14" fill="#3a2f24"/>
+  <circle cx="32" cy="32" r="20" stroke="url(#g)" stroke-width="1.4" fill="none"/>
+  <text x="32" y="37" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#fffaf5">A&amp;F</text>
 </svg>

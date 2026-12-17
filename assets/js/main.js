@@ -55,7 +55,7 @@
 
   function shareInvitation() {
     const coupleName = `${C.couple.bride.name} & ${C.couple.groom.name}`;
-    const title = C.share?.title || `${coupleName} — The Wedding`;
+    const title = C.share?.title || `${coupleName} - The Wedding`;
     const text =
       C.share?.text ||
       `Kami menantikan kehadiran dan doa Anda di hari bahagia kami. ${C.wedding.dateLabel}, ${C.wedding.city}.`;
@@ -98,24 +98,12 @@
      Theme
      ===================================================== */
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  function applyTheme(theme, persist = true) {
+  function initTheme() {
     document.documentElement.dataset.theme = "light";
     if (metaTheme) metaTheme.setAttribute("content", "#f7f3ee");
-    if (persist) {
-      try {
-        localStorage.setItem(STORAGE_THEME, "light");
-      } catch (e) {}
-    }
-    const toggle = $("#themeToggle");
-    if (toggle) {
-      toggle.setAttribute("aria-label", "Tema ceria");
-      toggle.disabled = true;
-    }
-  }
-
-  function initTheme() {
-    applyTheme("light", false);
-    $("#themeToggle")?.remove();
+    try {
+      localStorage.setItem(STORAGE_THEME, "light");
+    } catch (e) {}
   }
 
   /* =====================================================
@@ -133,11 +121,9 @@
     if (!guest) return;
     const guestEl = $("#guestName");
     if (guestEl) guestEl.textContent = guest;
-    const menuGuest = $("#menuGuest");
-    if (menuGuest) menuGuest.textContent = guest;
     const rsvpName = $("#rsvpName");
     if (rsvpName) rsvpName.value = guest;
-    document.title = `Undangan untuk ${guest} — ${C.couple.bride.name} & ${C.couple.groom.name}`;
+    document.title = `Undangan untuk ${guest} - ${C.couple.bride.name} & ${C.couple.groom.name}`;
   }
 
   /* =====================================================
@@ -151,7 +137,7 @@
 
   function updateFavicon() {
     const { b, g } = getInitials();
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#b9caa6"/><stop offset="1" stop-color="#46614a"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0f1813"/><circle cx="32" cy="32" r="18" stroke="url(#g)" stroke-width="1.2" fill="none"/><text x="32" y="36" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" fill="#f4f2ea">${b}&amp;${g}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#f4d3b0"/><stop offset="1" stop-color="#d99a6a"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#3a2f24"/><circle cx="32" cy="32" r="20" stroke="url(#g)" stroke-width="1.4" fill="none"/><text x="32" y="37" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="17" fill="#fffaf5">${b}&amp;${g}</text></svg>`;
     const link = document.querySelector("link[rel~='icon']");
     if (link) {
       link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -172,14 +158,14 @@
 
     const brideIg = bride.instagram
       ? `<a class="person__ig" href="${bride.instagram}" target="_blank" rel="noopener">
-           <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>${bride.instagramLabel || bride.name}
-         </a>`
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>${bride.instagramLabel || bride.name}
+          </a>`
       : "";
 
     const groomIg = groom.instagram
       ? `<a class="person__ig" href="${groom.instagram}" target="_blank" rel="noopener">
-           <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>${groom.instagramLabel || groom.name}
-         </a>`
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>${groom.instagramLabel || groom.name}
+          </a>`
       : "";
 
     wrap.innerHTML = `
@@ -219,7 +205,7 @@
     updateFavicon();
 
     // Global names & meta
-    document.title = `${coupleName} — The Wedding`;
+    document.title = `${coupleName} - The Wedding`;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) {
       desc.setAttribute(
@@ -228,7 +214,7 @@
       );
     }
     const ogt = document.querySelector('meta[property="og:title"]');
-    if (ogt) ogt.setAttribute("content", `${coupleName} — The Wedding`);
+    if (ogt) ogt.setAttribute("content", `${coupleName} - The Wedding`);
     const ogd = document.querySelector('meta[property="og:description"]');
     if (ogd)
       ogd.setAttribute(
@@ -273,14 +259,10 @@
       coverNames.innerHTML = `<span>${bride.name}</span><em>&amp;</em><span>${groom.name}</span>`;
     }
     $$(".cover__date").forEach((el) => (el.textContent = C.wedding.dateLabel));
-    $$(".cover__hashtag, .menu__hashtag").forEach(
-      (el) => (el.textContent = hashtag),
-    );
+    $$(".cover__hashtag").forEach((el) => (el.textContent = hashtag));
     const coverTag = C.sections?.coverTag;
     if (coverTag) {
-      $$(
-        ".envelope__crest-overline, .envelope__mobile-overline, .envelope__photo-badge",
-      ).forEach((el) => (el.textContent = coverTag));
+      $$(".envelope__crest-overline").forEach((el) => (el.textContent = coverTag));
     }
     const cap = $(".cover__photo-caption");
     if (cap) {
@@ -291,6 +273,10 @@
     // Opening
     const salamEl = $("#openingSalam") || $(".opening__salam");
     if (salamEl && C.opening?.salam) salamEl.textContent = C.opening.salam;
+    const openingTitle = $("#openingTitle");
+    if (openingTitle) {
+      openingTitle.innerHTML = `${bride.name} <em>&amp;</em> ${groom.name}`;
+    }
     if ($("#verseText")) $("#verseText").innerHTML = C.opening.verse;
     if ($("#verseSource"))
       $("#verseSource").textContent = C.opening.verseSource;
@@ -312,7 +298,6 @@
     renderGallery();
     renderGifts();
     renderWishes();
-    renderContact();
     initCountdown();
 
     // Closing
@@ -336,10 +321,6 @@
     const footerCreditText = $("#footerCreditText");
     if (footerCreditText && C.sections?.footerCredit) {
       footerCreditText.textContent = C.sections.footerCredit;
-    }
-    const footerBrand = $("#footerBrandText") || $(".footer__brand p");
-    if (footerBrand) {
-      footerBrand.innerHTML = `The Wedding of ${coupleName}<br /><span>${C.wedding.dateLabel}</span>`;
     }
   }
 
@@ -403,6 +384,10 @@
         mapLink.href =
           mapDirectUrl ||
           `https://www.google.com/maps/search/?api=1&query=${query}`;
+      const mapLabel = $("#mapVenueLabel");
+      if (mapLabel && C.events?.[0]) {
+        mapLabel.textContent = `${C.events[0].venue} · ${C.wedding.city}`;
+      }
     }
   }
 
@@ -454,7 +439,7 @@
       .map(
         (item, i) => `
           <button class="gallery__item${i === 0 ? " is-active" : ""}" type="button" data-index="${i}" aria-label="Perbesar foto: ${item.caption}">
-            <img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async" />
+            <img src="${item.src}" alt="${item.alt}" width="1400" height="933" loading="lazy" decoding="async" />
             <span class="gallery__cap">
               <span>${item.caption}</span>
               <span class="gallery__num">0${i + 1}</span>
@@ -468,7 +453,7 @@
       dotsContainer.innerHTML = C.gallery
         .map(
           (item, i) => `
-            <button class="gallery-dot${i === 0 ? " is-active" : ""}" type="button" role="tab" data-index="${i}" aria-label="Lihat foto ke-${i + 1} (${item.caption})" aria-selected="${i === 0 ? "true" : "false"}"></button>`,
+            <button class="gallery-dot${i === 0 ? " is-active" : ""}" type="button" data-index="${i}" aria-label="Lihat foto ke-${i + 1}: ${item.caption}" aria-current="${i === 0 ? "true" : "false"}"></button>`,
         )
         .join("");
     }
@@ -482,7 +467,8 @@
       return;
     }
 
-    currentGalleryIndex = 0;
+    const autoToggleBtn = $("#galleryAutoToggle");
+    let isAutoPlayPaused = reduceMotion;
     let isPointerDown = false;
     let startX = 0;
     let scrollStart = 0;
@@ -491,6 +477,26 @@
     let isTouching = false;
     let isGalleryVisible = true;
     let scrollRaf = null;
+
+    function syncAutoToggleUI() {
+      if (!autoToggleBtn) return;
+      autoToggleBtn.setAttribute("aria-pressed", String(isAutoPlayPaused));
+      autoToggleBtn.setAttribute(
+        "aria-label",
+        isAutoPlayPaused
+          ? "Putar otomatis galeri"
+          : "Jeda putar otomatis galeri",
+      );
+      autoToggleBtn.innerHTML = isAutoPlayPaused
+        ? `<svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>Putar</span>`
+        : `<svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg><span>Jeda</span>`;
+    }
+
+    if (autoToggleBtn && C.gallery.length <= 1) {
+      autoToggleBtn.hidden = true;
+    } else {
+      syncAutoToggleUI();
+    }
 
     function setActiveSlideState(index) {
       currentGalleryIndex = index;
@@ -504,7 +510,7 @@
       dots.forEach((dot, i) => {
         const isActive = i === index;
         dot.classList.toggle("is-active", isActive);
-        dot.setAttribute("aria-selected", isActive ? "true" : "false");
+        dot.setAttribute("aria-current", isActive ? "true" : "false");
       });
     }
 
@@ -555,7 +561,7 @@
 
     function startAutoPlay() {
       pauseAutoPlay();
-      if (reduceMotion) return;
+      if (reduceMotion || isAutoPlayPaused) return;
       if (!isGalleryVisible) return;
       if (C.gallery.length <= 1) return;
 
@@ -563,6 +569,17 @@
         goToSlide(currentGalleryIndex + 1, true);
       }, 3500);
     }
+
+    const onAutoToggle = () => {
+      isAutoPlayPaused = !isAutoPlayPaused;
+      syncAutoToggleUI();
+      if (isAutoPlayPaused) {
+        pauseAutoPlay();
+      } else {
+        startAutoPlay();
+      }
+    };
+    autoToggleBtn?.addEventListener("click", onAutoToggle);
 
     // Scroll listener for manual swipe & sync
     const onScroll = () => {
@@ -731,6 +748,7 @@
       slider.removeEventListener("scroll", onScroll);
       prevBtn?.removeEventListener("click", onPrev);
       nextBtn?.removeEventListener("click", onNext);
+      autoToggleBtn?.removeEventListener("click", onAutoToggle);
       dotsContainer?.removeEventListener("click", onDotsClick);
       slider.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mousemove", onMouseMove);
@@ -849,26 +867,6 @@
     });
   }
 
-  function renderContact() {
-    const link = $("#menuWhatsapp") || $(".menu__contact a");
-    if (link && C.contact) {
-      const cleanNumber = (C.contact.whatsapp || "").replace(/\D/g, "");
-      link.href = `https://wa.me/${cleanNumber}`;
-      const label = $("#menuWhatsappLabel");
-      if (label) {
-        label.textContent = C.contact.whatsappLabel || C.contact.whatsapp;
-      } else {
-        link.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>${C.contact.whatsappLabel || C.contact.whatsapp}`;
-      }
-    }
-    const hashtag =
-      C.couple.hashtag ||
-      `#${C.couple.bride.name}${C.couple.groom.name}Forever`;
-    $$(".menu__contact span, .menu__hashtag").forEach(
-      (el) => (el.textContent = hashtag),
-    );
-  }
-
   /* =====================================================
      Hitung mundur
      ===================================================== */
@@ -969,6 +967,37 @@
   let remoteWishes = [];
   let isFetchingRemote = false;
   let pollingInterval = null;
+  let wishesState = "idle"; // "idle" | "loading" | "ready" | "error"
+
+  function updateWishesStatus() {
+    const statusEl = $("#wishesStatus");
+    if (!statusEl) return;
+    const hasWishes = loadWishes().length > 0;
+
+    if (wishesState === "loading" && !hasWishes) {
+      statusEl.hidden = false;
+      statusEl.classList.remove("is-error");
+      statusEl.textContent = "Memuat ucapan terbaru...";
+      return;
+    }
+
+    if (wishesState === "error" && !hasWishes) {
+      statusEl.hidden = false;
+      statusEl.classList.add("is-error");
+      statusEl.innerHTML = `<span>Gagal memuat ucapan online.</span>`;
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "wishes__retry";
+      retryBtn.textContent = "Muat ulang";
+      retryBtn.addEventListener("click", () => fetchRemoteWishes({ silent: false }));
+      statusEl.appendChild(retryBtn);
+      return;
+    }
+
+    statusEl.hidden = true;
+    statusEl.classList.remove("is-error");
+    statusEl.textContent = "";
+  }
 
   function loadWishes() {
     let stored = [];
@@ -1008,9 +1037,14 @@
   async function fetchRemoteWishes({ silent = false } = {}) {
     if (!C.rsvp?.endpoint || isFetchingRemote) return;
     isFetchingRemote = true;
+    if (!silent) {
+      wishesState = "loading";
+      updateWishesStatus();
+      renderWishes({ preserveScroll: true });
+    }
     try {
       const res = await fetch(C.rsvp.endpoint, { method: "GET" });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (Array.isArray(data)) {
         const prevCount = remoteWishes.length;
@@ -1024,14 +1058,22 @@
               ? item.createdAt
               : new Date(item.createdAt).getTime() || Date.now(),
         }));
+        wishesState = "ready";
         if (remoteWishes.length !== prevCount || !silent) {
           renderWishes({ preserveScroll: silent });
         }
+      } else {
+        wishesState = "ready";
       }
     } catch (err) {
-      if (!silent) console.info("Mode ucapan offline / lokal aktif.");
+      wishesState = "error";
+      if (!silent) {
+        console.info("Mode ucapan offline / lokal aktif.");
+      }
     } finally {
       isFetchingRemote = false;
+      updateWishesStatus();
+      renderWishes({ preserveScroll: true });
     }
   }
 
@@ -1143,7 +1185,10 @@
 
     const countEl = $("#wishesCount");
     if (countEl) countEl.textContent = `${wishes.length} ucapan`;
-    if (empty) empty.hidden = wishes.length > 0;
+    if (empty) {
+      empty.hidden = wishes.length > 0 || wishesState === "loading" || wishesState === "error";
+    }
+    updateWishesStatus();
 
     if (preserveScroll && previousScrollTop > 30) {
       list.scrollTop = previousScrollTop;
@@ -1241,6 +1286,7 @@
       submitBtn.disabled = true;
       submitBtn.innerHTML = "Mengirim...";
 
+      let remoteSyncOk = true;
       try {
         if (C.rsvp.endpoint) {
           try {
@@ -1251,10 +1297,10 @@
               body: JSON.stringify(wish),
             });
           } catch (e) {
+            remoteSyncOk = false;
             console.warn("Endpoint error, saving locally:", e);
           }
         }
-        // Simpan selalu ke JSON lokal agar langsung update di bawahnya
         saveWish(wish);
         renderWishes();
 
@@ -1270,11 +1316,16 @@
         if (guests) guests.disabled = false;
         const guest = getGuestName();
         if (guest && nameInput) nameInput.value = guest;
-        success.textContent =
-          attendance === "Hadir"
+        success.textContent = remoteSyncOk
+          ? attendance === "Hadir"
             ? `Terima kasih, ${name}. Kami menantikan kehadiran Anda.`
-            : `Terima kasih, ${name}. Doa Anda sangat berarti bagi kami.`;
-        toast("Ucapan berhasil dikirim.");
+            : `Terima kasih, ${name}. Doa Anda sangat berarti bagi kami.`
+          : `Ucapan dari ${name} disimpan secara lokal (gagal terhubung ke server).`;
+        toast(
+          remoteSyncOk
+            ? "Ucapan berhasil dikirim."
+            : "Tersimpan lokal. Koneksi ke server gagal.",
+        );
         success.scrollIntoView({
           behavior: reduceMotion ? "auto" : "smooth",
           block: "nearest",
@@ -1525,7 +1576,6 @@
 
   function initAnchors() {
     $$('a[href^="#"]').forEach((link) => {
-      if (link.closest(".menu")) return;
       link.addEventListener("click", (event) => {
         const id = link.getAttribute("href");
         if (!id || id === "#") return;
@@ -1535,6 +1585,40 @@
         target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       });
     });
+  }
+
+  function initScrollSpy() {
+    const navLinks = $$(".topbar__nav a, .mobile-nav a");
+    const sections = ["couple", "events", "gallery", "rsvp", "gift"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!navLinks.length || !sections.length || !("IntersectionObserver" in window))
+      return;
+
+    const setActive = (id) => {
+      navLinks.forEach((link) => {
+        const match = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("is-active", match);
+        if (match) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
   }
 
   /* =====================================================
@@ -1548,13 +1632,14 @@
 
     body.classList.add("is-ready");
     initTheme();
-    initGuest();
     renderContent();
+    initGuest();
     initRsvp();
     initLightbox();
     initMusic();
     initTopbar();
     initAnchors();
+    initScrollSpy();
 
     // Segel lilin (Wax Seal) maupun tombol Buka Undangan dapat membuka undangan
     $$("#openInvite, [data-open-invite]").forEach((btn) => {
@@ -1564,8 +1649,13 @@
       });
     });
 
-    // Kunci scroll / swipe di halaman awal (cover) kecuali jika viewport sangat pendek dan konten meluap
+    // Jaga fokus keyboard di dalam cover saat dialog terbuka
     if (cover) {
+      document.addEventListener("keydown", (e) => {
+        if (!cover.hidden && !cover.classList.contains("is-open")) {
+          trapFocus(cover, e);
+        }
+      });
       const preventCoverScroll = (e) => {
         if (!cover.classList.contains("is-open") && cover.scrollHeight <= cover.clientHeight + 2) {
           e.preventDefault();
@@ -1576,7 +1666,6 @@
     }
     $("#addCalendar")?.addEventListener("click", addToCalendar);
     $("#shareInvite")?.addEventListener("click", shareInvitation);
-    $("#footerShare")?.addEventListener("click", shareInvitation);
 
     window.WEDDING_RENDER = renderContent;
     window.exportWishesJSON = () => {
